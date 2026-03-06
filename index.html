@@ -1,0 +1,1353 @@
+
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Kazereda</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' fill='%23a855f7'/></svg>"/><style>#pixgg-panel{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:10;background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 36px rgba(0,0,0,0.55),0 0 0 1px rgba(124,58,237,0.08);width:152px;transition:box-shadow 0.3s}#pixgg-panel:hover{box-shadow:0 12px 48px rgba(0,0,0,0.65),0 0 40px rgba(124,58,237,0.15)}@media(max-width:960px){#pixgg-panel{display:none}}.pixgg-label{font-size:9px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:1.8px;opacity:0.85}.pixgg-qr{width:120px;height:120px;border-radius:10px;display:block;border:1px solid var(--border)}.pixgg-sub{font-size:10px;color:var(--muted);text-align:center;line-height:1.4}.pixgg-heart{font-size:16px;line-height:1;animation:pix-heart 1.6s ease-in-out infinite}@keyframes pix-heart{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(1.1)}}#pix-notifs{position:fixed;bottom:24px;left:24px;z-index:2000;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none}.pix-notif{width:290px;background:var(--card2);border:1px solid rgba(124,58,237,0.45);padding:12px 14px;border-radius:13px;box-shadow:0 8px 28px rgba(0,0,0,0.55),0 0 0 1px rgba(124,58,237,0.08);opacity:0;transform:translateX(-110%);transition:opacity 0.35s ease,transform 0.35s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden;pointer-events:auto}.pix-notif.show{opacity:1;transform:translateX(0)}.pix-notif.hide{opacity:0;transform:translateX(-110%);transition:opacity 0.3s,transform 0.3s ease}.pix-notif-head{font-size:11px;font-weight:800;color:var(--accent2);margin-bottom:5px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:0.5px}.pix-notif-body{font-size:13px;color:var(--text);line-height:1.45}.pix-notif-bar{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:progressAnimation 6s linear forwards;position:absolute;bottom:0;left:0;width:100%}</style><link rel="preconnect" href="https://cdnjs.cloudflare.com" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /> <style>:root{--bg:#080810;--bg2:#0d0d1a;--card:#0f0f1e;--card2:#13132a;--muted:#6b6b8a;--text:#e8e8f0;--text2:#a8a8c0;--accent:#7c3aed;--accent2:#9d5cf7;--accent-hover:#6d28d9;--accent-glow:rgba(124,58,237,0.35);--border:rgba(124,58,237,0.15);--border2:rgba(124,58,237,0.3);--purple-dim:rgba(124,58,237,0.08)}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100dvh;overflow-x:hidden;transition:background-color .3s}body::before{content:'';position:fixed;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(124,58,237,0.12) 0%,transparent 70%);pointer-events:none;z-index:0}body::after{content:'';position:fixed;bottom:-20%;right:-10%;width:500px;height:400px;background:radial-gradient(ellipse,rgba(80,20,160,0.08) 0%,transparent 70%);pointer-events:none;z-index:0}#particles-js{position:fixed;width:100%;height:100%;top:0;left:0;z-index:0;pointer-events:none}header,main,.modal,#notificationsContainer{position:relative;z-index:1}header{position:sticky;top:0;z-index:50;background:rgba(8,8,16,0.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}.wrap{max-width:1000px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand .logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent) 0%,#4a0fa0 100%);box-shadow:0 0 20px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;color:white;transition:box-shadow 0.3s,transform 0.3s}.brand .logo-icon:hover{transform:scale(1.05);box-shadow:0 0 30px var(--accent-glow)}.brand-text{display:flex;flex-direction:column;line-height:1}.brand-name{font-family:system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.5px;color:var(--text)}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:0.3px;margin-top:2px}.top-actions{display:flex;gap:8px;align-items:center}button,.btn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:10px;cursor:pointer;transition:all 0.2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:14px;font-family:system-ui,sans-serif;letter-spacing:0.1px;width:100%}button:hover,.btn:hover{border-color:var(--border2);background:rgba(124,58,237,0.1);transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{cursor:not-allowed;opacity:0.45;transform:none !important}.btn-accent{background:linear-gradient(135deg,var(--accent) 0%,#5b1fa8 100%);border-color:var(--accent);color:#fff;font-weight:600;font-size:15px;box-shadow:0 4px 20px var(--accent-glow)}.btn-accent:hover{background:linear-gradient(135deg,var(--accent2) 0%,var(--accent) 100%);border-color:var(--accent2);box-shadow:0 6px 28px rgba(124,58,237,0.5);transform:translateY(-2px)}.btn-ghost{background:transparent;border-color:var(--border)}.btn-icon{width:auto !important;padding:9px 12px;background:transparent;border-color:var(--border)}.btn-icon:hover{border-color:var(--border2);background:var(--purple-dim)}main{max-width:680px;margin:40px auto;padding:0 20px 60px}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;overflow:hidden}.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.6}.card-title{font-family:system-ui,sans-serif;font-weight:800;font-size:14px;color:var(--text2);text-transform:none;letter-spacing:0;margin-bottom:22px;display:flex;align-items:center;gap:8px}.card-title i{color:var(--accent);font-size:12px}.fields-container{display:flex;flex-direction:column;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none}.input{background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:13px 16px;border-radius:12px;outline:none;font-size:15px;width:100%;font-family:system-ui,sans-serif;transition:border-color 0.2s,box-shadow 0.2s}.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,0.12)}.input::placeholder{color:var(--muted);opacity:0.7}.input-row{position:relative}.eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted);transition:color 0.2s}.eye:hover{color:var(--accent2)}.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sep{height:1px;background:var(--border);margin:22px 0}.help{color:var(--muted);font-size:14px;line-height:1.6}.actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}.section-gap{height:16px}.tag{font-size:11px;color:var(--accent2);background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);padding:2px 9px;border-radius:999px;font-weight:600}#notificationsContainer{position:fixed;bottom:24px;right:24px;z-index:2000;display:flex;flex-direction:column-reverse;gap:10px}.Notificacao{width:330px;background:var(--card2);border:1px solid var(--border2);padding:14px 16px;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.6),0 0 0 1px rgba(124,58,237,0.1);opacity:0;transform:translateX(110%);transition:opacity 0.35s ease,transform 0.35s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}.Notificacao.show{opacity:1;transform:translateX(0)}.Notificacao.fadeOut{opacity:0;transform:translateX(110%);transition:opacity 0.3s,transform 0.3s ease}.Notificacao p{margin:0;font-size:0.9rem;color:var(--text);line-height:1.4}.progressbar{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:progressAnimation 5s linear forwards;position:absolute;bottom:0;left:0;width:100%}@keyframes progressAnimation{from{width:100%}to{width:0%}}.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:70;background:rgba(4,4,10,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideInUp{from{transform:translateY(24px) scale(0.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}.modal.show{display:flex;animation:fadeIn 0.25s ease}.modal .box{width:min(560px,92vw);background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:28px;box-shadow:0 32px 80px rgba(0,0,0,0.6),0 0 60px rgba(124,58,237,0.1);animation:slideInUp 0.35s cubic-bezier(0.34,1.4,0.64,1);position:relative;overflow:hidden}.modal .box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.5}.box h3{font-family:system-ui,sans-serif;font-weight:700;font-size:18px;color:var(--text);margin:0 0 14px 0}.box .row{display:flex;flex-direction:column;gap:10px;flex-wrap:wrap;margin-top:18px}.list{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:45vh;overflow-y:auto;padding-right:8px}.list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-track{background:transparent}.list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}.saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card2);transition:border-color 0.2s}.saved-item:hover{border-color:var(--border2)}.saved-item .id{cursor:pointer;flex-grow:1;font-size:14px;color:var(--text2);font-weight:500}.saved-item .actions-item{display:flex;gap:8px}.saved-item .actions-item button{padding:7px 10px;font-size:13px;width:auto !important}.task-list-checkbox{display:flex;align-items:center;background:var(--card2);padding:13px 16px;border-radius:10px;margin-bottom:0;border:1px solid var(--border);cursor:pointer;transition:background-color 0.2s,border-color 0.2s}.task-list-checkbox:hover{background:rgba(124,58,237,0.08);border-color:var(--border2)}.task-list-checkbox input[type="checkbox"]{margin-right:14px;min-width:16px;height:16px;accent-color:var(--accent)}.task-list-checkbox label{flex-grow:1;font-size:14px;color:var(--text);cursor:pointer}.checkbox-container{display:flex;align-items:center;gap:12px;background:var(--card2);padding:13px 16px;border-radius:12px;cursor:pointer;border:1px solid var(--border)}.checkbox-container input{width:16px;height:16px;accent-color:var(--accent)}.checkbox-container label{cursor:pointer;color:var(--text2);font-size:14px}.theme-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}.theme-label{font-size:12px;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:10px}.theme-btn{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform 0.2s,border-color 0.2s;width:auto !important;padding:0 !important;min-width:28px;min-height:28px;background-color:transparent !important}.theme-btn:hover{transform:scale(1.15) !important}.theme-btn.active{border-color:white;box-shadow:0 0 10px rgba(255,255,255,0.3)}#theme-blue{background:linear-gradient(135deg,#7c3aed,#4a0fa0) !important}#theme-green{background:linear-gradient(135deg,#22c55e,#15803d) !important}#theme-pink{background:linear-gradient(135deg,#ec4899,#be185d) !important}#theme-orange{background:linear-gradient(135deg,#f97316,#c2410c) !important}#theme-red{background:linear-gradient(135deg,#ef4444,#b91c1c) !important}#loadingOverlay{position:fixed;inset:0;display:none;z-index:80;background:rgba(4,4,10,0.75);backdrop-filter:blur(12px)}#loadingOverlay.show{display:grid;place-items:center}.loader{width:min(520px,90vw);background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:28px;box-shadow:0 32px 80px rgba(0,0,0,0.6),0 0 60px rgba(124,58,237,0.12);position:relative;overflow:hidden}.loader::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.6}.loader-header{display:flex;align-items:center;gap:12px}.loader-header i{color:var(--accent2)}.loader-header strong{font-family:system-ui,sans-serif;font-size:16px;font-weight:700}.progress-wrap{margin-top:16px}.progress{height:6px;border-radius:999px;background:var(--card2);border:1px solid var(--border);overflow:hidden}.progress>.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent-glow);transition:width .15s linear}.progress-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}.about-card{background:var(--purple-dim);border:1px solid var(--border);border-radius:16px;padding:20px 24px}.about-card h3{font-family:system-ui,sans-serif;font-weight:800;font-size:14px;color:var(--accent2);text-transform:none;letter-spacing:0;margin-bottom:8px}.hero{text-align:center;padding:12px 0 32px}.hero-eyebrow{font-size:12px;letter-spacing:0.3px;text-transform:none;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px}.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;max-width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--border2))}.hero-eyebrow::after{background:linear-gradient(90deg,var(--border2),transparent)}.hero h2{font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.15;color:var(--text);letter-spacing:-1px;margin-bottom:10px}.hero h2 span{background:linear-gradient(135deg,var(--accent2),#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:15px;max-width:380px;margin:0 auto;line-height:1.6}@media (max-width:480px){main{padding:0 14px 50px;margin-top:24px}.card{padding:20px}.time-grid{grid-template-columns:1fr}}</style>
+<base target="_blank"></head><body><div id="particles-js"></div><div id="pixgg-panel"><div class="pixgg-label">apoie</div><img class="pixgg-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fpixgg.com%2Fnejizzuki&bgcolor=0f0f1e&color=c084fc&margin=6" alt="QR Pix"/><div class="pixgg-sub">pixgg.com/<strong style="color:var(--accent2)">nejizzuki</strong></div><div class="pixgg-heart">💜</div></div><div id="pix-notifs"></div><header><div class="wrap"><div class="brand"><div class="logo-icon" style="padding:0;overflow:hidden;background:none;box-shadow:0 0 20px var(--accent-glow);"><img id="discordAvatar" src="https://cdn.discordapp.com/avatars/1291064098741555273/0d3552fcc47b8ab46ced01ee6a69e656.png" width="38" height="38" style="border-radius:10px;display:block;object-fit:cover;" onerror="this.style.display='none'"/></div><div class="brand-text"><span class="brand-name">Kazereda</span></div></div><div class="top-actions"><button id="savedAccountsBtn" title="Contas salvas" class="btn-icon" style="width:auto; gap: 8px; padding: 9px 14px;"><i class="fa-solid fa-user-lock"></i><span style="font-size:13px;">Contas</span><span class="tag" id="savedAccountsCount">0</span></button><button id="settingsBtn" title="Configurações" class="btn-icon"><i class="fa-solid fa-sliders"></i></button></div></div></header><main><div class="hero"><div class="hero-eyebrow">feito por quem curte, pra quem precisa</div><h2>redação no <span>automático</span></h2><p>busca suas redações pendentes e resolve pra você. simples assim.</p></div><div class="card"><div class="card-title"><i class="fa-solid fa-circle-dot"></i> Credenciais de acesso</div><div class="fields-container"><div class="field"><label for="ra">Registro de Aluno (RA)</label><input id="ra" class="input" placeholder="Ex: 000111332117sp" /></div><div class="field"><label for="senha">Senha</label><div class="input-row"><input id="senha" class="input" placeholder="Digite sua senha" type="password" style="padding-right: 44px;" /><span id="toggleEye" class="eye"><i class="fa-regular fa-eye"></i></span></div></div></div><div class="sep"></div><div class="card-title" style="margin-bottom: 16px;"><i class="fa-solid fa-circle-dot"></i> Tempo de escrita simulado</div><div class="time-grid"><div class="field"><label for="minTimeInput">Mínimo (min)</label><input id="minTimeInput" class="input" type="number" min="0" max="60" value="30" /></div><div class="field"><label for="maxTimeInput">Máximo (min)</label><input id="maxTimeInput" class="input" type="number" min="0" max="60" value="40" /></div></div><div class="actions"><button id="searchRedacaoBtn" class="btn-accent"><i class="fa-solid fa-magnifying-glass"></i> Buscar Redações Pendentes</button><button id="saveAccountBtn" class="btn-ghost"><i class="fa-solid fa-floppy-disk"></i> Salvar conta</button></div></div><div class="section-gap"></div><div class="card" style="padding:22px 24px"><div class="card-title" style="margin-bottom:18px"><i class="fa-solid fa-grid-2" style="color:var(--accent2)"></i> Mais ferramentas</div><div style="display:flex;flex-direction:column;gap:10px"><a href="https://nejizzuki.xyz/#projects" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:16px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 32px rgba(124,58,237,0.18)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''"><div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#4a0fa0);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 18px var(--accent-glow)"><i class="fa-solid fa-layer-group" style="color:#fff;font-size:15px"></i></div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:3px">Meus outros scripts</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">nejizzuki.xyz → aba Projects</div></div><i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--muted);font-size:12px;flex-shrink:0"></i></a><a href="https://platformdestroyer.lol" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:16px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 32px rgba(124,58,237,0.18)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''"><div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#9d5cf7,#6d28d9);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 18px rgba(157,92,247,0.4)"><i class="fa-solid fa-bolt" style="color:#fff;font-size:15px"></i></div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:3px">Platform Destroyer</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">platformdestroyer.lol — ver todos os scripts</div></div><i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--muted);font-size:12px;flex-shrink:0"></i></a></div></div></main><div id="notificationsContainer"></div><div id="welcomeModal" class="modal" aria-hidden="true"><div class="box"><h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--accent2); margin-right: 10px;"></i>Aviso Importante</h3><p class="help" style="font-size: 1rem; color: var(--text); margin-bottom: 1rem;"> Devido a atualizações na plataforma do governo, não é mais possível visualizar ou realizar as <strong>redações expiradas</strong> através desta ferramenta. </p><p class="help">O sistema continuará funcionando normalmente para todas as <strong>redações pendentes</strong>.</p><div class="sep"></div><div class="checkbox-container"><input type="checkbox" id="hideWelcomeCheck"><label for="hideWelcomeCheck">Entendi, não mostrar novamente.</label></div><div class="row"><button id="closeWelcomeModalBtn" class="btn-accent"><i class="fa-solid fa-check"></i> Continuar</button></div></div></div><div id="redacaoSelectionModal" class="modal" aria-hidden="true"><div class="box"><h3><i class="fa-solid fa-pen-nib" style="color:var(--accent2); margin-right: 10px; font-size: 14px;"></i>Selecione as redações</h3><div id="redacaoListContainer" class="list"></div><div class="row"><button id="selectRedacaoBtn" disabled class="btn-accent"><i class="fa-solid fa-pen-to-square"></i> Fazer selecionadas</button><button id="closeRedacaoSelectionModalBtn"><i class="fa-regular fa-circle-xmark"></i> Fechar</button></div></div></div><div id="savedAccountsModal" class="modal" aria-hidden="true"><div class="box"><h3><i class="fa-solid fa-user-lock" style="color:var(--accent2); margin-right: 10px; font-size: 14px;"></i>Contas salvas</h3><div id="savedAccountsList" class="list"></div><div class="row"><button id="closeSavedAccountsModalBtn"><i class="fa-regular fa-circle-xmark"></i> Fechar</button></div></div></div><div id="settingsModal" class="modal" aria-hidden="true"><div class="box"><h3><i class="fa-solid fa-sliders" style="color:var(--accent2); margin-right: 10px; font-size: 14px;"></i>Configurações</h3><p class="help" style="margin-bottom: 6px; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted);">Cor de destaque</p><div class="theme-buttons"><button class="theme-btn" id="theme-blue" data-theme="blue" title="Azul"></button><button class="theme-btn" id="theme-green" data-theme="green" title="Verde"></button><button class="theme-btn" id="theme-pink" data-theme="pink" title="Rosa"></button><button class="theme-btn" id="theme-orange" data-theme="orange" title="Laranja"></button><button class="theme-btn" id="theme-red" data-theme="red" title="Vermelho"></button></div><div class="checkbox-container"><input type="checkbox" id="particlesToggle"><label for="particlesToggle">Ativar partículas de fundo</label></div><div class="row"><button id="closeSettingsModalBtn"><i class="fa-regular fa-circle-xmark"></i> Fechar</button></div></div></div><div id="loadingOverlay" aria-hidden="true"><div class="loader"><div class="loader-header"><i class="fa-solid fa-spinner fa-spin"></i><strong id="loadingTitle">Carregando…</strong></div><div id="loadingMsg" class="help" style="margin-top:6px">Iniciando</div><div class="progress-wrap" style="display: none;"><div class="progress"><div id="progressFill" class="fill"></div></div><div class="progress-meta"><span id="progressStep">Etapa 0/0</span><span id="progressPct">0%</span></div></div></div></div> <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script> <script>
+       document.addEventListener('DOMContentLoaded', () => {
+        const raInput = document.getElementById("ra");
+        const senhaInput = document.getElementById("senha");
+        const toggleEye = document.getElementById('toggleEye');
+        const searchRedacaoBtn = document.getElementById('searchRedacaoBtn');
+        const minTimeInput = document.getElementById('minTimeInput');
+        const maxTimeInput = document.getElementById('maxTimeInput');
+        const redacaoSelectionModal = document.getElementById('redacaoSelectionModal');
+        const redacaoListContainer = document.getElementById('redacaoListContainer');
+        const selectRedacaoBtn = document.getElementById('selectRedacaoBtn');
+        const closeRedacaoSelectionModalBtn = document.getElementById('closeRedacaoSelectionModalBtn');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingTitle = document.getElementById('loadingTitle');
+        const loadingMsg = document.getElementById('loadingMsg');
+        const progressWrap = document.querySelector('.progress-wrap');
+        const progressFill = document.getElementById('progressFill');
+        const progressStep = document.getElementById('progressStep');
+        const progressPct = document.getElementById('progressPct');
+        const savedAccountsBtn = document.getElementById('savedAccountsBtn');
+        const savedAccountsCount = document.getElementById('savedAccountsCount');
+        const savedAccountsModal = document.getElementById('savedAccountsModal');
+        const savedAccountsList = document.getElementById('savedAccountsList');
+        const closeSavedAccountsModalBtn = document.getElementById('closeSavedAccountsModalBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettingsModalBtn = document.getElementById('closeSettingsModalBtn');
+        const particlesToggle = document.getElementById('particlesToggle');
+        const welcomeModal = document.getElementById('welcomeModal');
+        const closeWelcomeModalBtn = document.getElementById('closeWelcomeModalBtn');
+        const hideWelcomeCheck = document.getElementById('hideWelcomeCheck');
+
+        // ── URL dinâmica do tunnel ────────────────────────────────────
+        let _tunnelBase = '';
+
+        async function loadTunnelUrl() {
+            if (IS_HOSTED) {
+                try {
+                    const r = await fetch('/tunnel.json?_=' + Date.now());
+                    const d = await r.json();
+                    if (d.url && d.url.trim()) {
+                        _tunnelBase = d.url.trim().replace(/\/$/, '');
+                    }
+                } catch(e) { console.warn('[tunnel] falha ao carregar tunnel.json:', e.message); }
+            }
+        }
+
+        function getProxyUrl(path) {
+            const saved = localStorage.getItem('tunnelProxyUrl');
+            const base = (saved && saved.trim())
+                ? saved.trim().replace(/\/$/, '')
+                : (_tunnelBase || 'http://localhost:5000');
+            return base + path;
+        }
+
+        // Detecta se está hospedado (Vercel/produção) ou local
+        const IS_HOSTED = location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+
+        // Apenas constantes não-sensíveis ficam aqui.
+        // Chaves de API e credenciais são passadas pelo proxy server-side.
+        const config = {
+            LOGIN_URL: 'https://sedintegracoes.educacao.sp.gov.br/credenciais/api/LoginCompletoToken',
+            API_BASE_URL: 'https://edusp-api.ip.tv',
+        }
+
+        // Monta URL: se hospedado, redireciona pelo tunnel (evita bloqueio CF-to-CF)
+        function eduspUrl(path, params) {
+            if (!IS_HOSTED) {
+                const base = 'https://edusp-api.ip.tv/' + path.replace(/^\//, '');
+                return params ? base + '?' + new URLSearchParams(params) : base;
+            }
+            const p = new URLSearchParams(params || {});
+            return getProxyUrl('/edusp/' + path.replace(/^\//, '')) + (p.toString() ? '?' + p.toString() : '');
+        };
+
+        let trava = false;
+        let currentFetchedRedacoes = [];
+        let currentAuthToken = null;
+        let userNick = null;
+        let publicationTargets = new Set();
+        let roomIdMap = new Map();
+
+        // CORREÇÃO: Prompts mais específicos sobre o tema
+        const promptsGeracao = [
+            `Você deve escrever uma redação dissertativa-argumentativa EXATAMENTE sobre o tema fornecido. É OBRIGATÓRIO que o conteúdo seja 100% sobre o tema especificado, não desvie do assunto.
+
+Regras obrigatórias:
+1. O tema da redação é: {temaRedacao}
+2. O título deve ser criativo mas relacionado ao tema acima
+3. O texto deve ter entre 1000 e 2800 palavras
+4. NÃO use ** ou * ou negrito no título ou no texto
+5. NÃO use emojis ou símbolos especiais
+6. NÃO use "–" ou "—" ou "..."
+7. O texto deve seguir a estrutura: introdução, desenvolvimento (2 parágrafos) e conclusão
+8. Na conclusão, inclua uma proposta de intervenção que respeite os direitos humanos
+
+Formatação OBRIGATÓRIA:
+TITULO: [título criativo sobre {temaRedacao}]
+TEXTO: [texto completo da redação sobre {temaRedacao}]
+
+Informações para contextualização:
+{dadosRedacao}
+
+Lembre-se: O tema É "{temaRedacao}". Não escreva sobre outro assunto.`, 
+
+            `Escreva uma redação dissertativa-argumentativa obrigatoriamente sobre o seguinte tema: {temaRedacao}
+
+É FUNDAMENTAL que toda a redação trate exclusivamente deste tema. Não desvie do assunto.
+
+Regras:
+1. Tema obrigatório: {temaRedacao}
+2. Crie um título criativo relacionado ao tema
+3. Texto entre 1000-2800 palavras
+4. Proibido usar ** ou * ou negrito
+5. Proibido emojis e símbolos como "–" "—" "..."
+6. Estrutura: introdução, 2 parágrafos de desenvolvimento, conclusão com proposta de intervenção
+7. A proposta de intervenção deve respeitar os direitos humanos
+
+Formato da resposta:
+TITULO: [título sobre {temaRedacao}]
+TEXTO: [redação completa sobre {temaRedacao}]
+
+Contexto fornecido:
+{dadosRedacao}
+
+ATENÇÃO: O tema é "{temaRedacao}". Não escreva sobre nada diferente disso.`
+        ];
+
+        const promptsHumanizacao = [
+            `Reescreva o seguinte texto de forma mais natural, como se fosse escrito por um estudante do ensino médio. Mantenha o tema original e todos os argumentos.
+
+Regras:
+1. Mantenha o tema e argumentos originais
+2. Use linguagem simples e acessível
+3. Adicione pequenas variações no ritmo das frases
+4. Use conectivos como "além disso", "por outro lado", "no entanto"
+5. Evite vocabulário muito técnico ou acadêmico
+6. NÃO use ** ou * ou negrito
+7. NÃO use "–" ou "—" ou "..."
+8. NÃO use emojis
+9. Mantenha a estrutura: introdução, desenvolvimento, conclusão
+
+Texto para reescrever:
+{textoRedacao}
+
+Devolva APENAS o texto reescrito, sem comentários.`, 
+
+            `Transforme este texto acadêmico em uma redação com linguagem mais humana e natural, como se fosse escrita por um estudante.
+
+Instruções:
+1. Preserve o tema e os argumentos principais
+2. Use linguagem coloquial mas adequada
+3. Faça frases de tamanhos variados
+4. Use expressões como "além disso", "contudo", "dessa forma"
+5. Evite termos rebuscados
+6. Proibido ** ou * ou negrito
+7. Proibido "–" "—" "..."
+8. Proibido emojis
+9. Mantenha introdução, desenvolvimento e conclusão
+
+Texto original:
+{textoRedacao}
+
+Retorne apenas o texto reescrito.`
+        ];
+
+        const themes = { 
+            blue:   { '--accent': '#7c3aed', '--accent-hover': '#6d28d9', '--accent2': '#9d5cf7', '--accent-glow': 'rgba(124,58,237,0.35)' }, 
+            green:  { '--accent': '#22c55e', '--accent-hover': '#16a34a', '--accent2': '#4ade80', '--accent-glow': 'rgba(34,197,94,0.3)' }, 
+            pink:   { '--accent': '#ec4899', '--accent-hover': '#db2777', '--accent2': '#f472b6', '--accent-glow': 'rgba(236,72,153,0.3)' }, 
+            orange: { '--accent': '#f97316', '--accent-hover': '#ea580c', '--accent2': '#fb923c', '--accent-glow': 'rgba(249,115,22,0.3)' }, 
+            red:    { '--accent': '#ef4444', '--accent-hover': '#dc2626', '--accent2': '#f87171', '--accent-glow': 'rgba(239,68,68,0.3)' } 
+        };
+
+        const applyTheme = (themeName) => { 
+            const theme = themes[themeName] || themes.blue; 
+            Object.keys(theme).forEach(key => document.documentElement.style.setProperty(key, theme[key])); 
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === themeName)); 
+            localStorage.setItem('siteTheme', themeName); 
+        };
+
+        const particleConfig = { 
+            particles: { 
+                number: { value: 50, density: { enable: true, value_area: 800 } }, 
+                color: { value: "#ffffff" }, 
+                shape: { type: "circle" }, 
+                opacity: { value: 0.3, random: true }, 
+                size: { value: 3, random: true }, 
+                line_linked: { enable: false }, 
+                move: { enable: true, speed: 1, direction: "none", random: true, straight: false, out_mode: "out" } 
+            }, 
+            interactivity: { 
+                detect_on: "canvas", 
+                events: { onhover: { enable: false }, onclick: { enable: false }, resize: true } 
+            }, 
+            retina_detect: true 
+        };
+
+        const toggleParticles = (enable) => { 
+            if (enable) { 
+                if (!window.pJSDom || window.pJSDom.length === 0) particlesJS('particles-js', particleConfig); 
+            } else { 
+                if (window.pJSDom && window.pJSDom.length > 0) window.pJSDom[0].pJS.fn.vendors.destroypJS(); 
+            } 
+            localStorage.setItem('particlesEnabled', enable); 
+            particlesToggle.checked = enable; 
+        };
+
+        function showNotification(message, type = 'info', duration = 5000) { 
+            const container = document.getElementById('notificationsContainer'); 
+            const notification = document.createElement('div'); 
+            notification.className = 'Notificacao'; 
+            notification.innerHTML = `<p>${message}</p><div class="progressbar" style="animation-duration: ${duration}ms;"></div>`; 
+            container.prepend(notification); 
+            setTimeout(() => notification.classList.add('show'), 10); 
+
+            const removeNotification = (notif) => { 
+                if (notif && notif.parentNode) { 
+                    notif.classList.remove('show'); 
+                    notif.classList.add('fadeOut'); 
+                    setTimeout(() => { if (notif.parentNode) notif.remove(); }, 400); 
+                } 
+            }; 
+
+            notification.addEventListener('click', () => removeNotification(notification)); 
+            setTimeout(() => removeNotification(notification), duration); 
+        }
+
+        function showLoading(title, message, showProgress = false) { 
+            loadingTitle.textContent = title; 
+            loadingMsg.textContent = message; 
+            progressWrap.style.display = showProgress ? 'block' : 'none'; 
+            loadingOverlay.classList.add('show'); 
+        }
+
+        function updateProgress(step, totalSteps, message) { 
+            const percentage = Math.round((step / totalSteps) * 100); 
+            loadingTitle.textContent = message; 
+            progressFill.style.width = `${percentage}%`; 
+            progressStep.textContent = `Etapa ${step}/${totalSteps}`; 
+            progressPct.textContent = `${percentage}%`; 
+        }
+
+        function hideLoading() { 
+            loadingOverlay.classList.remove('show'); 
+        }
+
+        const getSavedAccounts = () => JSON.parse(localStorage.getItem('savedAccounts') || '[]');
+
+        const saveAccount = (ra, senha, displayName = '', room = '') => {
+            const accounts = getSavedAccounts();
+            const existing = accounts.findIndex(acc => acc.ra === ra);
+            if (existing >= 0) {
+                const changed = accounts[existing].senha !== senha
+                    || (displayName && accounts[existing].displayName !== displayName)
+                    || (room && accounts[existing].room !== room);
+                if (changed) {
+                    accounts[existing] = { ...accounts[existing], senha, displayName, room };
+                    localStorage.setItem('savedAccounts', JSON.stringify(accounts));
+                    renderSavedAccounts();
+                    showNotification('Conta atualizada.', 'info');
+                }
+            } else {
+                accounts.push({ ra, senha, displayName, room });
+                localStorage.setItem('savedAccounts', JSON.stringify(accounts));
+                renderSavedAccounts();
+                showNotification('Conta salva!', 'success');
+            }
+        };
+
+        const deleteAccount = (raToDelete) => { 
+            let accounts = getSavedAccounts(); 
+            accounts = accounts.filter(acc => acc.ra !== raToDelete); 
+            localStorage.setItem('savedAccounts', JSON.stringify(accounts)); 
+            renderSavedAccounts(); 
+            showNotification('Conta removida.', 'info'); 
+        };
+
+        function renderSavedAccounts() { 
+            const accounts = getSavedAccounts(); 
+            savedAccountsCount.textContent = accounts.length; 
+            savedAccountsList.innerHTML = ''; 
+
+            if (accounts.length === 0) { 
+                savedAccountsList.innerHTML = '<p class="help">Nenhuma conta salva ainda.</p>'; 
+                return; 
+            } 
+
+            accounts.forEach((acc) => { const ra = acc.ra; const senha = acc.senha; 
+                const item = document.createElement('div'); 
+                item.className = 'saved-item'; 
+                const label = [acc.displayName, acc.room].filter(Boolean).join(' · ') || ra;
+                item.innerHTML = `<div class="id"><span style="font-weight:600;color:var(--text)">${label}</span><br><span style="font-size:12px;color:var(--muted)">${ra}</span></div><div class="actions-item"><button class="select-account-btn" title="Usar esta conta" style="width:auto;"><i class="fa-solid fa-arrow-right-to-bracket"></i></button><button class="delete-account-btn" title="Excluir esta conta" style="width:auto; color: var(--accent-hover);"><i class="fa-solid fa-trash"></i></button></div>`; 
+
+                item.querySelector('.select-account-btn').addEventListener('click', () => { 
+                    raInput.value = ra; 
+                    senhaInput.value = senha; 
+                    savedAccountsModal.classList.remove('show'); 
+                    showNotification(`Conta ${ra} selecionada.`, 'info'); 
+                }); 
+
+                item.querySelector('.delete-account-btn').addEventListener('click', (e) => { 
+                    e.stopPropagation(); 
+                    deleteAccount(ra); 
+                }); 
+
+                savedAccountsList.appendChild(item); 
+            }); 
+        }
+
+        function getDefaultHeaders(authToken = null) { 
+            const headers = { 
+                'Content-Type': 'application/json', 
+                'Accept': 'application/json', 
+                'x-api-realm': 'edusp', 
+                'x-api-platform': 'webclient', 
+            }; 
+            if (authToken) headers['x-api-key'] = authToken; 
+            return headers; 
+        }
+
+        async function makeRequest(url, method = 'GET', headers = {}, body = null) {
+            // Quando hospedado na Vercel, redireciona chamadas à edusp pelo proxy Edge Function
+            // para eliminar o erro de CORS
+            if (IS_HOSTED && url.includes('edusp-api.ip.tv')) {
+                const parsed = new URL(url);
+                url = getProxyUrl('/edusp/' + parsed.pathname.replace(/^\//, '')) + parsed.search;
+            }
+            if (IS_HOSTED && url.includes('sedintegracoes.educacao.sp.gov.br')) {
+                const parsed = new URL(url);
+                url = getProxyUrl('/sed/' + parsed.pathname.replace(/^\//, '')) + parsed.search;
+            }
+
+            const options = { 
+                method, 
+                headers: { ...getDefaultHeaders(), ...headers } 
+            }; 
+            if (body) options.body = JSON.stringify(body); 
+
+            const response = await fetch(url, options); 
+
+            if (!response.ok) { 
+                const errorText = await response.text().catch(() => 'Unknown error');
+                throw new Error(`HTTP ${method} ${url.split('?')[0]} => ${response.status} - ${errorText.substring(0, 200)}`); 
+            } 
+
+            return response.json(); 
+        }
+
+        function isRedacao(task) { 
+            return task.tags && task.tags.some(t => t.toLowerCase().includes('redacao')) || 
+                   (task.title && task.title.toLowerCase().includes('redação')); 
+        }
+
+        async function fetchRedacaoContent(taskId, token, roomName, taskPublicationTarget) {
+            // Usa o proxy cloudflare (gemini_proxy.py /apply) que envia headers corretos pra API.
+            // O proxy retorna JSON sempre:
+            //   - 200 + dados = sucesso
+            //   - 403 + {error:"403"} = API negou (task não é deste aluno) → skip
+            //   - 5xx / HTML = problema no tunnel/Cloudflare → throw (não descartar a task)
+
+            // Prioridade: answer_executed_on → pub_target da task → rooms do aluno → sem room_name
+            const candidates = [...new Set([
+                roomName,                        // answer_executed_on se existir
+                taskPublicationTarget,           // publication_target da task (ex: "1175")
+                null,                            // sem room_name (API tenta resolver pelo token)
+                roomName?.split(':')[0],
+                ...Array.from(roomIdMap.values()),
+                ...Array.from(publicationTargets).map(t => t.split(':')[0]),
+                ...Array.from(publicationTargets),
+            ])];
+
+            let lastError = null;
+            let proxyError = null;
+
+            for (const rn of candidates) {
+                try {
+                    // Token e RA nunca vão em query params — sempre no body (POST)
+                    const applyEndpoint = getProxyUrl('/apply');
+
+                    const applyBody = {
+                        task_id:  taskId,
+                        token:    token,
+                        api_base: config.API_BASE_URL,
+                    };
+                    if (rn !== null && rn !== undefined) applyBody.room_name = rn;
+
+                    const applyResp = await fetch(applyEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(applyBody),
+                    });
+
+                    // Quando no Vercel, a edge function sempre retorna JSON ou text/plain com o erro real
+                    // Só faz checagem de Cloudflare quando usando tunnel local
+                    const ct = applyResp.headers.get('content-type') || '';
+                    if (!IS_HOSTED && !ct.includes('application/json')) {
+                        const html = await applyResp.text();
+                        const isCloudflare = html.includes('Just a moment') || html.includes('Cloudflare') || html.includes('cf-browser-verification');
+                        const errMsg = isCloudflare
+                            ? 'Tunnel bloqueado — reinicie o cloudflared'
+                            : `Proxy retornou HTML inesperado (${applyResp.status})`;
+                        console.error(`[apply] ⚠️ ${errMsg}`);
+                        proxyError = new Error(errMsg);
+                        continue;
+                    }
+
+                    let result;
+                    try {
+                        const rawText = await applyResp.text();
+                        result = JSON.parse(rawText);
+                    } catch(e) {
+                        lastError = new Error(`Resposta inválida (${applyResp.status})`);
+                        continue;
+                    }
+
+                    if (applyResp.status === 403 || result?._status === 403 || result?.error === '403') {
+                        lastError = new Error(`HTTP 403 - ${result?.detail || result?.error || ''}`);
+                        continue;
+                    }
+
+                    if (!applyResp.ok) {
+                        throw new Error(`HTTP ${applyResp.status} - ${result?.detail || result?.error || ''}`);
+                    }
+
+                    if (result && typeof result === 'object') result._working_room_name = rn ?? '';
+                    return result;
+
+                } catch (e) {
+                    if (e.message?.includes('403')) {
+                        lastError = e;
+                        continue;
+                    }
+                    proxyError = e;
+                    continue;
+                }
+            }
+
+            // Erro de infra (Cloudflare/rede) sempre tem prioridade — não descartar a task por isso
+            if (proxyError) throw proxyError;
+            // Se teve 403 em todos os room_names = task realmente não pertence ao aluno
+            throw lastError || new Error('Nenhum room_name funcionou para task ' + taskId);
+        }
+
+        function stripHtml(htmlString) { 
+            return new DOMParser().parseFromString(htmlString, 'text/html').body.textContent || ""; 
+        }
+
+        function removeUrls(text) { 
+            return text.replace(/(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+\/[^\s]*)/g, '').trim(); 
+        }
+
+        // CORREÇÃO: Extrair tema específico do enunciado
+        function extractTemaFromEnunciado(enunciado) {
+            if (!enunciado) return null;
+            
+            // Padrões comuns de tema em redações ENEM
+            const padroes = [
+                /sobre\s+o\s+tema\s+["']?([^"']+)["']?/i,
+                /tema\s*:?\s*["']?([^"']+)["']?/i,
+                /sobre\s+["']?([^"']+)["']?/i,
+                /tema\s+obrigat[óo]rio\s*:?\s*["']?([^"']+)["']?/i
+            ];
+            
+            for (const padrao of padroes) {
+                const match = enunciado.match(padrao);
+                if (match && match[1]) {
+                    return match[1].trim();
+                }
+            }
+            
+            // Se não encontrou padrão específico, tenta extrair do enunciado completo
+            // removendo instruções genéricas
+            const linhas = enunciado.split('\n').filter(l => l.trim());
+            for (const linha of linhas) {
+                const limpa = linha.trim();
+                // Ignora linhas que são instruções genéricas
+                if (!limpa.match(/^(com base|a partir|redija|apresentando|selecione|organize|relembre|critérios)/i) &&
+                    limpa.length > 20 && limpa.length < 200) {
+                    return limpa;
+                }
+            }
+            
+            return null;
+        }
+
+        function parseRedactionSections(rawHtmlContent) { 
+            const sections = { 
+                'ENUNCIADO': { content: '', isImage: false, tema: null }, 
+                'Texto I': { content: '', isImage: false }, 
+                'Texto II': { content: '', isImage: false }, 
+                'Texto III': { content: '', isImage: false } 
+            }; 
+
+            const doc = new DOMParser().parseFromString(rawHtmlContent, 'text/html'); 
+            const body = doc.body; 
+            let currentSectionKey = null; 
+            let tempContentNodes = []; 
+
+            const flushContent = () => { 
+                if (currentSectionKey && tempContentNodes.length > 0) { 
+                    const sectionHtml = tempContentNodes.map(node => node.outerHTML || node.textContent).join(''); 
+                    sections[currentSectionKey].isImage = sectionHtml.includes('<img'); 
+                    const textoLimpo = sections[currentSectionKey].isImage ? '[IMAGEM]' : removeUrls(stripHtml(sectionHtml)).trim();
+                    sections[currentSectionKey].content = textoLimpo;
+                    
+                    // Se for enunciado, tenta extrair o tema
+                    if (currentSectionKey === 'ENUNCIADO' && textoLimpo) {
+                        sections[currentSectionKey].tema = extractTemaFromEnunciado(textoLimpo);
+                    }
+                } 
+                tempContentNodes = []; 
+            }; 
+
+            for (let node of body.childNodes) { 
+                let isSectionHeader = false; 
+                if (node.nodeType === Node.ELEMENT_NODE) { 
+                    for (const identifier of Object.keys(sections)) { 
+                        const strongElement = node.tagName === 'STRONG' ? node : node.querySelector('strong'); 
+                        if (strongElement && strongElement.textContent.trim() === identifier) { 
+                            flushContent(); 
+                            currentSectionKey = identifier; 
+                            isSectionHeader = true; 
+                            break; 
+                        } 
+                    } 
+                } 
+                if (!isSectionHeader && currentSectionKey) tempContentNodes.push(node); 
+            } 
+
+            flushContent(); 
+            return sections; 
+        }
+
+        async function fetchGeminiContent(prompt) { 
+            const response = await fetch(getProxyUrl('/generate'), { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ prompt }) 
+            }); 
+
+            if (!response.ok) { 
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(`Erro Proxy Gemini: ${response.status} - ${JSON.stringify(errorData)}`); 
+            } 
+
+            const result = await response.json(); 
+            if (result.error) throw new Error(result.error);
+            return result.text || ''; 
+        }
+
+        // CORREÇÃO: Função para garantir que o tema está no prompt
+        async function callGeminiAPI(redactionContent, temaEspecifico, totalSteps, currentStep) {
+            updateProgress(currentStep, totalSteps, 'Gerando texto com IA...'); 
+
+            // Se não encontrou tema específico, usa o título da redação
+            const temaFinal = temaEspecifico || redactionContent.match(/Título da Redação:\s*([^\n]+)/)?.[1] || 'o tema proposto';
+            
+            const promptGeracao = promptsGeracao[Math.floor(Math.random() * promptsGeracao.length)]
+                .replace(/{temaRedacao}/g, temaFinal)
+                .replace('{dadosRedacao}', redactionContent);
+
+            const rawResponse = await fetchGeminiContent(promptGeracao); 
+
+            if (!rawResponse.includes("TITULO:") || !rawResponse.includes("TEXTO:")) {
+                throw new Error('Resposta da API Gemini inválida.');
+            }
+
+            // Extrair título e texto
+            let generatedTitle = '';
+            let generatedText = '';
+            
+            const tituloMatch = rawResponse.match(/TITULO:\s*([^\n]+)(?:\n|$)/i);
+            const textoMatch = rawResponse.match(/TEXTO:\s*([\s\S]+)$/i);
+            
+            if (tituloMatch) generatedTitle = tituloMatch[1].trim();
+            if (textoMatch) generatedText = textoMatch[1].trim();
+            
+            // Fallback se regex falhar
+            if (!generatedTitle) {
+                generatedTitle = rawResponse.split("TITULO:")[1].split("TEXTO:")[0].replace(/^Título:\s*/i, '').replace(/#/g, '').trim();
+            }
+            if (!generatedText) {
+                generatedText = rawResponse.split("TEXTO:")[1].trim();
+            }
+
+            // Verificar se o texto gerado realmente trata do tema
+            // Verificação interna de aderência ao tema (sem log)
+            const textoLower = generatedText.toLowerCase();
+            const temaLower = temaFinal.toLowerCase();
+            const palavrasTema = temaLower.split(/\s+/).filter(p => p.length > 3);
+            const palavrasEncontradas = palavrasTema.filter(p => textoLower.includes(p));
+            if (palavrasEncontradas.length < Math.max(1, palavrasTema.length * 0.3)) {
+                // tema pode não estar bem representado, mas continua
+            }
+
+            updateProgress(currentStep + 1, totalSteps, 'Humanizando texto...'); 
+
+            const promptHumanizacao = promptsHumanizacao[Math.floor(Math.random() * promptsHumanizacao.length)]
+                .replace('{textoRedacao}', generatedText);
+
+            const humanizedText = await fetchGeminiContent(promptHumanizacao); 
+
+            if (!humanizedText) throw new Error('Humanização retornou texto vazio.');
+
+            return { title: generatedTitle, text: humanizedText, tema: temaFinal };
+        }
+
+        // Upload feito via proxy (Client-ID não exposto no client)
+        async function uploadToImgur(dataUrl) {
+            const res = await fetch(getProxyUrl('/upload-imgur'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dataUrl }),
+            });
+            if (!res.ok) throw new Error('Upload de imagem falhou');
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            return data.url;
+        }
+
+        async function generateAndUploadManuscript(title, text, authToken) {
+            console.log('[MS] Gerando imagem...');
+            const res = await fetch(getProxyUrl('/generate-image'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, text })
+            });
+            if (!res.ok) throw new Error('Gerar imagem falhou');
+            const { dataUrl } = await res.json();
+
+            const imageUrl = await uploadToImgur(dataUrl);
+            const ocrRes = await fetch(IS_HOSTED ? getProxyUrl('/edusp/ocr/manuscript') : config.API_BASE_URL + '/ocr/manuscript', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': authToken,
+                    'x-api-platform': 'webclient',
+                    'x-api-realm': 'edusp'
+                },
+                body: JSON.stringify({ urls: [imageUrl] })
+            });
+            if (!ocrRes.ok) throw new Error('OCR falhou');
+
+            const ocrData = await ocrRes.json();
+            
+            const ocrText = ocrData.text || ocrData.content || ocrData.result || '';
+            const ocrTitle = ocrData.title || title;
+            return {
+                text: ocrText || text,
+                title: ocrTitle || title,
+                imageUrls: [imageUrl]
+            };
+        }
+
+        // CORREÇÃO: Função melhorada para remover título do corpo
+        function removeTitleFromBody(title, body) {
+            if (!title || !body) return body;
+            
+            // Normalizar para comparação
+            const titleNormalized = title.toLowerCase()
+                .replace(/[^\w\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            
+            const bodyNormalized = body.toLowerCase()
+                .replace(/[^\w\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            
+            // Verificar se o corpo começa com o título
+            if (!bodyNormalized.startsWith(titleNormalized)) {
+                return body; // Título não está no início
+            }
+            
+            // Encontrar onde o título termina no corpo original
+            let titleEndIndex = 0;
+            let titleIndex = 0;
+            let bodyIndex = 0;
+            
+            const titleChars = title.split('');
+            const bodyChars = body.split('');
+            
+            // Procurar o título no início do corpo (ignorando espaços e pontuação)
+            while (titleIndex < titleChars.length && bodyIndex < bodyChars.length) {
+                const titleChar = titleChars[titleIndex].toLowerCase();
+                const bodyChar = bodyChars[bodyIndex].toLowerCase();
+                
+                // Ignorar espaços e pontuação no título
+                if (!/[a-z0-9]/.test(titleChar)) {
+                    titleIndex++;
+                    continue;
+                }
+                
+                // Ignorar espaços e pontuação no corpo
+                if (!/[a-z0-9]/.test(bodyChar)) {
+                    bodyIndex++;
+                    continue;
+                }
+                
+                if (titleChar === bodyChar) {
+                    titleIndex++;
+                    bodyIndex++;
+                    titleEndIndex = bodyIndex;
+                } else {
+                    // Não corresponde
+                    break;
+                }
+            }
+            
+            // Se encontrou o título completo
+            if (titleIndex >= titleChars.filter(c => /[a-z0-9]/.test(c)).length) {
+                // Pular espaços e quebras de linha após o título
+                let finalIndex = titleEndIndex;
+                while (finalIndex < body.length && /[\s\-–—]/.test(body[finalIndex])) {
+                    finalIndex++;
+                }
+                
+                const result = body.substring(finalIndex).trim();
+                console.log('[MS] Título removido. Corpo original:', body.length, 'Novo:', result.length);
+                return result;
+            }
+            
+            return body;
+        }
+
+        async function submitRedactionDraft(taskId, questionId, questionType, title, body, authToken, roomName, status, answerId = null, useManuscript = false) {
+            const url = status === "draft" && answerId 
+                ? `${config.API_BASE_URL}/tms/task/${taskId}/answer/${answerId}` 
+                : `${config.API_BASE_URL}/tms/task/${taskId}/answer`;
+
+            const method = status === "draft" && answerId ? "PUT" : "POST";
+
+            const headers = { 
+                "accept": "application/json", 
+                "content-type": "application/json", 
+                "referer": "https://saladofuturo.educacao.sp.gov.br/", 
+                "x-api-key": authToken, 
+                "x-api-platform": "webclient", 
+                "x-api-realm": "edusp" 
+            };
+
+            const minDuration = parseInt(minTimeInput.value) * 60 * 1000;
+            const maxDuration = parseInt(maxTimeInput.value) * 60 * 1000;
+            const duration = Math.floor(Math.random() * (maxDuration - minDuration + 1)) + minDuration;
+
+            let finalTitle = title;
+            let finalBody = body;
+            let essayImages = [];
+
+            if (useManuscript) {
+                try {
+                    updateProgress(4, 6, 'Manuscrito...');
+                    const ms = await generateAndUploadManuscript(title, body, authToken);
+                    finalTitle = ms.title || title;
+                    
+                    // CORREÇÃO: Usar função melhorada para remover título
+                    let processedBody = ms.text || body;
+                    finalBody = removeTitleFromBody(finalTitle, processedBody);
+                    
+                    // Se o corpo ficou muito pequeno, usa o original
+                    if (!finalBody || finalBody.length < 100) {
+                        console.warn('[MS] Corpo muito pequeno após processamento, usando texto original');
+                        finalBody = body;
+                    }
+                    
+                    // Remover título do corpo novamente se ainda estiver lá
+                    finalBody = removeTitleFromBody(finalTitle, finalBody);
+                    
+                    essayImages = ms.imageUrls || [];
+                    
+                    console.log('[MS] Final:', { 
+                        title: finalTitle, 
+                        bodyLength: finalBody.length,
+                        hasImages: essayImages.length > 0 
+                    });
+                } catch(e) {
+                    console.error('[MS] Erro:', e);
+                    finalTitle = title;
+                    finalBody = body;
+                    essayImages = [];
+                }
+            }
+
+            // Garantir que body não está vazio
+            if (!finalBody || finalBody.trim().length === 0) {
+                throw new Error('Corpo da redação está vazio');
+            }
+
+            // CORREÇÃO FINAL: Remover título do corpo mais uma vez antes de enviar
+            finalBody = removeTitleFromBody(finalTitle, finalBody);
+
+            const requestBody = { 
+                status: "submitted", 
+                accessed_on: "room", 
+                executed_on: roomName || "", 
+                duration: duration, 
+                answers: { 
+                    [questionId]: { 
+                        question_id: questionId, 
+                        question_type: questionType, 
+                        answer: { 
+                            title: finalTitle, 
+                            body: finalBody,
+                            essay_images: essayImages 
+                        } 
+                    } 
+                } 
+            };
+
+
+
+            try {
+                const response = await fetch(url, { method, headers, body: JSON.stringify(requestBody) });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Falha ao enviar: ${response.status} - ${errorText.substring(0, 120)}`);
+                }
+
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                // Não loga detalhes que possam conter tokens/dados do aluno
+                showNotification(`Falha ao enviar: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        async function scheduleRedacao(redacao, totalToProcess, currentNumber) {
+            showLoading(`Agendando ${currentNumber}/${totalToProcess}: ${redacao.title}`, 'Buscando conteúdo...', true);
+
+            try {
+                updateProgress(1, 3, 'Buscando conteúdo da redação...');
+                // Reutiliza _apply_data se existe; senão busca agora com room_name correto
+                const roomForApply = redacao.answer_executed_on || redacao.room_name_for_apply;
+                const data = redacao._apply_data ?? await fetchRedacaoContent(redacao.id, currentAuthToken, roomForApply, redacao.publication_target);
+
+                let question;
+                if (data.questions?.[0]) question = data.questions[0];
+                else if (data.statements?.[0]?.questions?.[0]) question = data.statements[0].questions[0];
+                if (!question) throw new Error('ID/Tipo da Questão não encontrado.');
+
+                const rawStatementContent = data.statements?.[0]?.statement || data.statements?.[0]?.text || data.questions?.[0]?.statement || data.questions?.[0]?.text || '';
+                const parsedSections = parseRedactionSections(rawStatementContent);
+                const temaEspecifico = parsedSections['ENUNCIADO'].tema || redacao.title;
+
+                let fullContent = `Título da Redação: ${redacao.title}\n\n`;
+                if (parsedSections['ENUNCIADO'].content) fullContent += `Enunciado/Proposta:\n${parsedSections['ENUNCIADO'].content}\n\n`;
+                if (temaEspecifico && temaEspecifico !== redacao.title) fullContent += `TEMA ESPECÍFICO (OBRIGATÓRIO): ${temaEspecifico}\n\n`;
+                const validTexts = Object.values(parsedSections)
+                    .filter(s => s.content && s.content !== '[IMAGEM]' && s.content !== parsedSections['ENUNCIADO'].content)
+                    .map(s => s.content);
+                if (validTexts.length > 0) fullContent += `Textos Motivadores:\n${validTexts.join('\n\n')}\n\n`;
+
+                const promptGeracao = promptsGeracao[Math.floor(Math.random() * promptsGeracao.length)]
+                    .replace(/{temaRedacao}/g, temaEspecifico)
+                    .replace('{dadosRedacao}', fullContent);
+                const promptHumanizacao = promptsHumanizacao[Math.floor(Math.random() * promptsHumanizacao.length)];
+
+                updateProgress(2, 3, 'Enviando para o servidor...');
+
+                const resp = await fetch(getProxyUrl('/schedule'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        task_id:            redacao.id,
+                        task_title:         redacao.title,
+                        question_id:        question.id,
+                        question_type:      question.type,
+                        auth_token:         currentAuthToken,
+                        room_name:          data._working_room_name || redacao.room_name_for_apply,
+                        answer_status:      redacao.answer_status || 'pending',
+                        answer_id:          redacao.answer_id || null,
+                        api_base_url:       config.API_BASE_URL,
+                        prompt:             promptGeracao,
+                        prompt_humanizacao: promptHumanizacao,
+                        min_time_ms:        parseInt(minTimeInput.value) * 60 * 1000,
+                        max_time_ms:        parseInt(maxTimeInput.value) * 60 * 1000
+                    })
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.error || `Servidor retornou ${resp.status}`);
+                }
+
+                const result = await resp.json();
+                updateProgress(3, 3, 'Agendado!');
+
+                // Salva job_id pra consultar depois
+                const jobs = JSON.parse(localStorage.getItem('kaze_jobs') || '[]');
+                jobs.unshift({ job_id: result.job_id, title: redacao.title, scheduled_at: Date.now() });
+                localStorage.setItem('kaze_jobs', JSON.stringify(jobs.slice(0, 20)));
+
+                return result.job_id;
+
+            } catch (error) {
+                // Se 403 no /apply, a task não pertence a este aluno — pula silenciosamente
+                const is403 = error.message?.includes('403') || error.message?.includes('Nenhum room_name') || error.message?.includes('não-JSON');
+                if (is403) {
+                    console.warn(`[scheduleRedacao] task "${redacao.title}" não pertence a este aluno, pulando.`);
+                    return null;
+                }
+                console.error(`Erro ao agendar "${redacao.title}":`, error);
+                showNotification(`Falha ao agendar "${redacao.title}": ${error.message}`, 'error');
+                hideLoading();
+                throw error;
+            }
+        }
+
+        async function fetchTasks() { 
+            const baseUrl = `${config.API_BASE_URL}/tms/task/todo`;
+
+            if (!publicationTargets || publicationTargets.size === 0) {
+                console.log('[fetchTasks] Nenhum publication_target disponível');
+                return [];
+            }
+
+            function buildParams(extraParams = {}) {
+                const params = new URLSearchParams();
+                params.append('expired_only', 'false');
+                params.append('limit', '100');
+                params.append('offset', '0');
+                params.append('filter_expired', 'true');
+                params.append('is_exam', 'false');
+                params.append('with_answer', 'true');
+                publicationTargets.forEach(target => params.append('publication_target', target));
+                params.append('answer_statuses', 'draft');
+                params.append('answer_statuses', 'pending');
+                params.append('with_apply_moment', 'true');
+                for (const [k, v] of Object.entries(extraParams)) params.append(k, v);
+                return params;
+            }
+
+            const headers = { 'x-api-key': currentAuthToken, 'Accept': 'application/json' };
+            let allTasks = [];
+            const seenIds = new Set();
+
+            for (const extra of [{ is_essay: 'true' }, {}]) {
+                try {
+                    const url = `${baseUrl}?${buildParams(extra).toString()}`;
+                    const response = await makeRequest(url, 'GET', headers);
+                    const tasks = Array.isArray(response) ? response
+                        : Array.isArray(response?.tasks) ? response.tasks
+                        : Array.isArray(response?.data)  ? response.data : [];
+                    tasks.forEach(t => { if (!seenIds.has(t.id)) { seenIds.add(t.id); allTasks.push(t); } });
+                } catch (error) { /* busca parcial falhou, continua */ }
+            }
+
+            return allTasks;
+        }
+
+        async function loginAndFetchRedacoes() { 
+            showLoading('Buscando Redações', 'Fazendo login...'); 
+
+            try { 
+                // 1+2. Login + registro no edusp via proxy (evita CORS e expõe zero chaves)
+                const loginResp = await fetch(getProxyUrl('/proxy-login'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ra: raInput.value, senha: senhaInput.value })
+                });
+                const loginData = await loginResp.json();
+                if (!loginResp.ok) throw new Error(loginData.error || 'Login falhou: ' + loginResp.status);
+                if (!loginData.auth_token) throw new Error('Login inválido — token não retornado');
+
+                currentAuthToken = loginData.auth_token;
+                userNick         = loginData.nick;
+
+                // CD_USUARIO = código completo (ex: 283850736)
+                const cdUsuario  = loginData.cd_usuario;
+                const codigoAluno = cdUsuario ? Math.floor(cdUsuario / 10) : null;
+
+                // 3. Busca salas do aluno no edusp — fonte dos room names e group_categories
+                showLoading('Buscando Redações', 'Buscando salas...');
+                const roomUserData = await makeRequest(`${config.API_BASE_URL}/room/user?list_all=true&with_cards=true`, 'GET', { 'x-api-key': currentAuthToken });
+
+                if (!roomUserData.rooms || roomUserData.rooms.length === 0) {
+                    hideLoading();
+                    showNotification('Nenhuma sala encontrada.', 'info');
+                    return;
+                }
+
+                // Auto-save + persistência de credenciais no proxy
+                const firstRoom = roomUserData.rooms[0];
+                const nickParts = (userNick || '').trim().split(/\s+/);
+                saveAccount(raInput.value, senhaInput.value, nickParts.slice(0,2).join(' '), firstRoom?.name || '');
+                fetch(getProxyUrl('/store-credentials'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ra: raInput.value, senha: senhaInput.value })
+                }).catch(e => console.warn('[store-credentials] falhou:', e.message));
+
+                // 4. Monta pub_targets 100% dinâmico a partir das salas
+                publicationTargets = new Set();
+                roomIdMap = new Map();
+
+                roomUserData.rooms.forEach(room => {
+                    const roomName = room.name || room.id?.toString();
+                    // room name (ex: r21369b69fe4a9521d-l)
+                    publicationTargets.add(roomName);
+                    // room name + nick (ex: r21369b69fe4a9521d-l:heloisacoel109138556-sp)
+                    if (userNick) publicationTargets.add(`${roomName}:${userNick}`);
+                    // room id numérico (ex: 9996378)
+                    if (room.id) publicationTargets.add(String(room.id));
+                    // group_categories ids (ex: 1175, 1818, 762, 1182) — fonte dos pub_targets das redações
+                    if (Array.isArray(room.group_categories)) {
+                        room.group_categories.forEach(gc => { if (gc.id) publicationTargets.add(String(gc.id)); });
+                    }
+                    roomIdMap.set(String(room.id), roomName);
+                    roomIdMap.set(roomName, roomName);
+                });
+
+                // 5. Busca redações
+                showLoading('Buscando Redações', 'Buscando redações...');
+                const allTasks = await fetchTasks();
+
+                // Filtra só as que são redação (tipo essay ou tag redacao)
+                const redacaoCandidates = [];
+                allTasks.forEach(task => {
+                    const isRedacaoTask =
+                        task.type === 'essay' || task.task_type === 'essay' || task.is_essay === true ||
+                        (task.tags && task.tags.some(t => ['redacao','redação','essay','redacaopaulista'].includes(t.toLowerCase()))) ||
+                        (task.title && (task.title.toLowerCase().includes('redação') || task.title.toLowerCase().includes('dissertação') || task.title.toLowerCase().includes('paulista')));
+
+                    if (isRedacaoTask) {
+                        const roomName = task.answer_executed_on
+                            || roomIdMap.get(String(task.room_id))
+                            || Array.from(roomIdMap.values())[0]
+                            || '';
+                        redacaoCandidates.push({ ...task, token: currentAuthToken, status: task.answer_status || 'pending', room_name_for_apply: roomName });
+                    }
+                });
+
+                // 6. Validação: se tem answer_executed_on já é do aluno; senão testa /apply
+                const validatedRedacoes = [];
+                for (let i = 0; i < redacaoCandidates.length; i++) {
+                    const task = redacaoCandidates[i];
+                    showLoading('Buscando Redações', `Verificando ${i+1}/${redacaoCandidates.length}: ${task.title}`);
+                    if (task.answer_executed_on) {
+                        validatedRedacoes.push({ ...task, _apply_data: null });
+                        continue;
+                    }
+                    try {
+                        const applyData = await fetchRedacaoContent(task.id, currentAuthToken, task.room_name_for_apply, task.publication_target);
+                        validatedRedacoes.push({ ...task, room_name_for_apply: applyData._working_room_name || task.room_name_for_apply, _apply_data: applyData });
+                    } catch (e) { /* task não pertence a este aluno ou erro de rede */ }
+                }
+
+                currentFetchedRedacoes = validatedRedacoes;
+                hideLoading();
+
+                if (currentFetchedRedacoes.length > 0) {
+                    displayRedacoesInSelectionModal(currentFetchedRedacoes);
+                    showNotification(`${currentFetchedRedacoes.length} redação(ões) encontrada(s).`, 'success');
+                } else {
+                    showNotification('Nenhuma redação pendente encontrada. Verifique sua conta no site oficial.', 'warning');
+                }
+            } catch (error) {
+                hideLoading();
+                showNotification(`❌ Erro: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        function displayRedacoesInSelectionModal(redacoes) { 
+            redacaoListContainer.innerHTML = ''; 
+
+            if (redacoes.length === 0) { 
+                redacaoListContainer.innerHTML = '<p class="help">Nenhuma redação encontrada.</p>'; 
+                selectRedacaoBtn.disabled = true; 
+            } else { 
+                const sortedRedacoes = [...redacoes].sort((a, b) => { 
+                    if (a.status === 'pending' && b.status !== 'pending') return -1; 
+                    if (a.status !== 'pending' && b.status === 'pending') return 1; 
+                    return 0; 
+                }); 
+
+                sortedRedacoes.forEach(redacao => { 
+                    const statusText = redacao.status === 'pending' ? 'Pendente' : 'Rascunho'; 
+                    const statusColor = redacao.status === 'pending' ? '#f0ad4e' : '#facc15'; 
+
+                    const itemHTML = `<div class="task-list-checkbox"><input type="checkbox" name="selectedRedacao" id="redacao-${redacao.id}" value="${redacao.id}"><label for="redacao-${redacao.id}">${redacao.title} (<span style="color: ${statusColor}; font-weight: 600;">${statusText}</span>)</label></div>`; 
+                    redacaoListContainer.insertAdjacentHTML('beforeend', itemHTML); 
+                }); 
+
+                redacaoListContainer.querySelectorAll('input[type="checkbox"]').forEach(c => {
+                    c.addEventListener('change', () => { 
+                        selectRedacaoBtn.disabled = redacaoListContainer.querySelectorAll('input:checked').length === 0; 
+                    }); 
+                });
+
+                selectRedacaoBtn.disabled = true; 
+            } 
+
+            redacaoSelectionModal.classList.add('show'); 
+        }
+
+        searchRedacaoBtn.addEventListener('click', async () => { 
+            if (trava) return; 
+            if (!raInput.value || !senhaInput.value) { 
+                showNotification('⚠️ Preencha seu RA e senha antes de continuar.', 'warning'); 
+                return; 
+            } 
+
+            trava = true; 
+            searchRedacaoBtn.disabled = true; 
+
+            try { 
+                await loadTunnelUrl();
+                await loginAndFetchRedacoes(); 
+            } catch (error) { 
+                console.error("Erro no processo de busca:", error); 
+            } finally { 
+                trava = false; 
+                searchRedacaoBtn.disabled = false; 
+            } 
+        });
+
+        selectRedacaoBtn.addEventListener('click', async () => {
+            const checkedBoxes = redacaoListContainer.querySelectorAll('input:checked');
+
+            if (checkedBoxes.length > 0) {
+                redacaoSelectionModal.classList.remove('show');
+
+                const selectedRedacoes = Array.from(checkedBoxes)
+                    .map(cb => currentFetchedRedacoes.find(r => r.id.toString() === cb.value))
+                    .filter(Boolean);
+
+                let scheduledCount = 0;
+
+                for (let i = 0; i < selectedRedacoes.length; i++) {
+                    try {
+                        await scheduleRedacao(selectedRedacoes[i], selectedRedacoes.length, i + 1);
+                        scheduledCount++;
+                        // Pequena pausa entre agendamentos múltiplos
+                        if (i < selectedRedacoes.length - 1) await new Promise(r => setTimeout(r, 800));
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                hideLoading();
+
+                if (scheduledCount > 0) {
+                    showNotification(
+                        `${scheduledCount} redação(ões) agendada(s)! O servidor vai enviar no tempo certo — pode fechar o site.`,
+                        'success',
+                        8000
+                    );
+                }
+            } else {
+                showNotification('⚠️ Selecione pelo menos uma redação para continuar.', 'warning');
+            }
+        });
+
+        toggleEye.addEventListener('click', function() { 
+            const isPwd = senhaInput.type === 'password'; 
+            senhaInput.type = isPwd ? 'text' : 'password'; 
+            this.innerHTML = isPwd ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>'; 
+        });
+
+        closeRedacaoSelectionModalBtn.addEventListener('click', () => redacaoSelectionModal.classList.remove('show'));
+
+        closeWelcomeModalBtn.addEventListener('click', () => { 
+            if(hideWelcomeCheck.checked) { 
+                localStorage.setItem('hideWelcomeModal', 'true'); 
+            } 
+            welcomeModal.classList.remove('show'); 
+        });
+
+        document.getElementById('saveAccountBtn').addEventListener('click', () => {
+            if (!raInput.value || !senhaInput.value) {
+                showNotification('⚠️ Preencha o RA e a senha antes de salvar a conta.', 'warning');
+                return;
+            }
+            const nickParts = (userNick || '').trim().split(/\s+/);
+            const displayName = nickParts.filter(Boolean).slice(0, 2).join(' ');
+            saveAccount(raInput.value, senhaInput.value, displayName, '');
+        });
+
+        savedAccountsBtn.addEventListener('click', () => { 
+            renderSavedAccounts(); 
+            savedAccountsModal.classList.add('show'); 
+        });
+
+        closeSavedAccountsModalBtn.addEventListener('click', () => savedAccountsModal.classList.remove('show'));
+
+        settingsBtn.addEventListener('click', () => settingsModal.classList.add('show'));
+
+        closeSettingsModalBtn.addEventListener('click', () => settingsModal.classList.remove('show'));
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+        });
+
+        particlesToggle.addEventListener('change', (e) => toggleParticles(e.target.checked));
+
+        [redacaoSelectionModal, savedAccountsModal, settingsModal, welcomeModal].forEach(modal => {
+            modal.addEventListener('click', e => { 
+                if (e.target === modal) modal.classList.remove('show'); 
+            });
+        });
+
+        const loadSettings = () => { 
+            const savedTheme = localStorage.getItem('siteTheme') || 'blue'; 
+            const particlesEnabled = (localStorage.getItem('particlesEnabled') || 'true') === 'true'; 
+            applyTheme(savedTheme); 
+            toggleParticles(particlesEnabled); 
+        };
+
+        const showWelcomeModal = () => { 
+            if(localStorage.getItem('hideWelcomeModal') !== 'true') { 
+                welcomeModal.classList.add('show'); 
+            } 
+        };
+
+        loadSettings();
+        showWelcomeModal();
+        renderSavedAccounts();
+
+    }); 
+  </script> <script>
+(function(){return;/* oneko removed */
+  const catGif = "data:image/gif;base64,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";
+
+  const nekoEl = document.createElement("img");
+  nekoEl.style.cssText = "position:fixed;pointer-events:none;image-rendering:pixelated;z-index:999999;";
+  nekoEl.src = catGif;
+  nekoEl.width = 32;
+  nekoEl.height = 32;
+  document.body.appendChild(nekoEl);
+
+  const SPEEDS = { STOP:0, SLOW:2, FAST:10 };
+  const FRAMES = {
+    idle:[{x:3,y:3}],
+    alert:[{x:7,y:3}],
+    scratchSelf:[{x:5,y:0},{x:6,y:0},{x:7,y:0}],
+    scratchWallN:[{x:0,y:0},{x:1,y:0}],
+    scratchWallS:[{x:7,y:1},{x:0,y:2}],
+    scratchWallE:[{x:2,y:2},{x:3,y:2}],
+    scratchWallW:[{x:4,y:2},{x:5,y:2}],
+    tired:[{x:6,y:2}],
+    sleeping:[{x:2,y:0},{x:3,y:0}],
+    N:[{x:6,y:3},{x:7,y:3}],
+    NE:[{x:0,y:4},{x:1,y:4}],
+    E:[{x:2,y:4},{x:3,y:4}],
+    SE:[{x:4,y:4},{x:5,y:4}],
+    S:[{x:6,y:4},{x:7,y:4}],
+    SW:[{x:0,y:5},{x:1,y:5}],
+    W:[{x:2,y:5},{x:3,y:5}],
+    NW:[{x:4,y:5},{x:5,y:5}],
+  };
+
+  let mouseX=window.innerWidth/2, mouseY=window.innerHeight/2;
+  let nekoX=mouseX, nekoY=mouseY;
+  let state="idle", idleTime=0, idleAnim="sleeping";
+  let frameIdx=0, frameTick=0;
+  const FRAME_SPEED=8, NEKO_SPEED=10;
+
+  document.addEventListener("mousemove",e=>{ mouseX=e.clientX; mouseY=e.clientY; });
+
+  function setSprite(name,idx){
+    const fr=FRAMES[name]; if(!fr) return;
+    const f=fr[idx%fr.length];
+    nekoEl.style.backgroundImage=`url(${catGif})`;
+    nekoEl.style.backgroundPosition=`${-f.x*32}px ${-f.y*32}px`;
+    nekoEl.style.width=nekoEl.style.height="32px";
+    nekoEl.style.imageRendering="pixelated";
+    nekoEl.src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="; // transparent 1px
+  }
+
+  // Use spritesheet approach instead
+  nekoEl.removeAttribute("src");
+  nekoEl.style.backgroundImage = `url(${catGif})`;
+  nekoEl.style.backgroundPosition = "0 0";
+  nekoEl.style.backgroundRepeat = "no-repeat";
+  nekoEl.style.width = "32px";
+  nekoEl.style.height = "32px";
+  nekoEl.style.imageRendering = "pixelated";
+
+  function frame(){
+    frameTick++;
+    const dx=mouseX-nekoX, dy=mouseY-nekoY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+
+    if(dist<48){
+      // idle
+      idleTime++;
+      if(idleTime>10 && idleAnim==="sleeping") setSprite("sleeping", Math.floor(frameTick/16)%2);
+      else if(idleTime>5) setSprite("scratchSelf", Math.floor(frameTick/8)%3);
+      else setSprite("idle",0);
+    } else {
+      idleTime=0;
+      // move
+      nekoX+=dx/dist*NEKO_SPEED;
+      nekoY+=dy/dist*NEKO_SPEED;
+      // direction
+      const angle=Math.atan2(dy,dx)*180/Math.PI;
+      let dir;
+      if(angle>-22.5&&angle<=22.5) dir="E";
+      else if(angle>22.5&&angle<=67.5) dir="SE";
+      else if(angle>67.5&&angle<=112.5) dir="S";
+      else if(angle>112.5&&angle<=157.5) dir="SW";
+      else if(angle>157.5||angle<=-157.5) dir="W";
+      else if(angle>-157.5&&angle<=-112.5) dir="NW";
+      else if(angle>-112.5&&angle<=-67.5) dir="N";
+      else dir="NE";
+      setSprite(dir, Math.floor(frameTick/8)%2);
+    }
+
+})();
+</script> <footer style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:10px;font-family:system-ui,sans-serif;font-size:13px;color:rgba(168,168,192,0.6);z-index:0;pointer-events:none;letter-spacing:0.5px;user-select:none;">with 💜 made by <span style="color:#9d5cf7;font-weight:700;">nejizzuki</span></footer>
+<div id="maint-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,5,15,0.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;font-family:system-ui,sans-serif;">
+  <div style="font-size:48px;animation:mo-pulse 2s ease-in-out infinite">🔧</div>
+  <div style="font-size:22px;font-weight:900;color:#e8e8f0;letter-spacing:-0.5px">Em manutenção</div>
+  <div id="maint-msg-display" style="font-size:15px;color:#9d8ec8;max-width:420px;line-height:1.6;padding:0 20px"></div>
+  <div id="maint-eta-display" style="font-size:13px;color:#6b6b8a;letter-spacing:0.3px"></div>
+  <div style="width:280px;height:3px;background:rgba(124,58,237,0.2);border-radius:99px;margin-top:4px;overflow:hidden">
+    <div style="height:100%;width:100%;background:linear-gradient(90deg,#7c3aed,#9d5cf7);animation:mo-bar 2s linear infinite"></div>
+  </div>
+  <div style="font-size:11px;color:#3d3d5a;margin-top:8px">volte em breve 💜</div>
+</div>
+<style>
+@keyframes mo-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.15) rotate(-8deg)}}
+@keyframes mo-bar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+</style>
+<script>fetch("https://api.lanyard.rest/v1/users/1291064098741555273").then(r=>r.json()).then(d=>{if(d.success){var u=d.data.discord_user;var img=document.getElementById("discordAvatar");if(img)img.src="https://cdn.discordapp.com/avatars/"+u.id+"/"+u.avatar+".png?size=128";}}).catch(function(){});
+// Verifica modo manutenção via proxy tunnel (tempo real, sem delay de deploy)
+(function(){
+  function showMaint(m){
+    if(!m||!m.active)return;
+    var ov=document.getElementById('maint-overlay');
+    ov.style.display='flex';
+    document.getElementById('maint-msg-display').textContent=m.message||'O sistema está temporariamente indisponível.';
+    if(m.eta_minutes>0){var eta=m.eta_minutes;document.getElementById('maint-eta-display').textContent='Previsão de retorno: ~'+eta+' minuto'+(eta!==1?'s':'');}
+  }
+  fetch('/tunnel.json?_='+Date.now())
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(t){
+      if(!t||!t.url)return null;
+      return Promise.race([
+        fetch(t.url+'/maintenance').then(function(r){return r.ok?r.json():null;}),
+        new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},5000)})
+      ]);
+    })
+    .then(showMaint)
+    .catch(function(){});
+})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"21b3b8aa6ae7497b880088bfab21ab22","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
